@@ -1,0 +1,72 @@
+@model RegisterVm
+@{
+    ViewData["Title"] = "Register";
+}
+
+@section TopNote {
+    <div class="bg-warning-subtle border-bottom">
+        <div class="container py-2 small">
+            Data Annotation ilə yoxlamalar burdadır. Qeydiyyat olan kimi Login-ə yönləndirir.
+        </div>
+    </div>
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8 col-xl-7">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4 p-md-5">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <div>
+                        <h3 class="mb-0">Register</h3>
+                        <div class="text-muted">Yeni istifadəçi yarat</div>
+                    </div>
+                    <span class="badge text-bg-dark">MVC</span>
+                </div>
+
+                <form asp-action="Register" method="post" class="mt-4">
+                    @Html.AntiForgeryToken()
+
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="FullName" class="form-label"></label>
+                        <input asp-for="FullName" class="form-control form-control-lg" placeholder="Ad Soyad" />
+                        <span asp-validation-for="FullName" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label"></label>
+                        <input asp-for="Email" class="form-control form-control-lg" placeholder="example@mail.com" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="Password" class="form-label"></label>
+                            <input asp-for="Password" class="form-control form-control-lg" placeholder="******" />
+                            <span asp-validation-for="Password" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="ConfirmPassword" class="form-label"></label>
+                            <input asp-for="ConfirmPassword" class="form-control form-control-lg" placeholder="******" />
+                            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="d-grid mt-4">
+                        <button class="btn btn-primary btn-lg">Create account</button>
+                    </div>
+
+                    <div class="text-center mt-3">
+                        <span class="text-muted">Hesabın var?</span>
+                        <a asp-action="Login" class="fw-semibold">Login</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
